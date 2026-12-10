@@ -294,14 +294,25 @@ local groups = {
   FlashMatch = { fg = c.fg, bg = c.find_dim },
   FlashCurrent = { fg = c.white, bg = c.find },
 
-  -- rainbow-delimiters (editorBracketHighlight.foreground1..6)
-  RainbowDelimiterCyan = { fg = c.sky },
+  -- TODO
   RainbowDelimiterGreen = { fg = c.lime },
   RainbowDelimiterYellow = { fg = c.yellow },
   RainbowDelimiterOrange = { fg = "#fd971f" },
   RainbowDelimiterRed = { fg = c.pink },
   RainbowDelimiterViolet = { fg = c.purple },
 }
+
+-- counters for matches that aren't the nearest one
+vim.api.nvim_set_hl(0, "HlSearchLens", { fg = "#7ad0c6" })
+
+-- counter for the nearest match
+vim.api.nvim_set_hl(0, "HlSearchLensNear", { fg = "#062329", bg = "#7ad0c6", bold = true })
+
+-- the nearest match itself (the text in the buffer)
+vim.api.nvim_set_hl(0, "HlSearchNear", { link = "IncSearch" })
+
+-- floating window version of the counter, if you use it
+vim.api.nvim_set_hl(0, "HlSearchFloat", { link = "HlSearchLensNear" })
 
 for group, opts in pairs(groups) do
   vim.api.nvim_set_hl(0, group, opts)
