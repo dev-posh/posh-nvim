@@ -1,0 +1,7 @@
+{
+  "contributes": {
+    "snippets": [
+      { "language": ["cs"], "path": "./godotsharp.json" }
+    ]
+  }
+}

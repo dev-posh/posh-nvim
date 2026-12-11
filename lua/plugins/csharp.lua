@@ -14,4 +14,9 @@ return {
     "stevearc/conform.nvim",
     opts = { formatters_by_ft = { cs = { "csharpier" } } },
   },
+  -- have nvim-treesitter download its config automatically
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "c_sharp" } },
+  },
 }

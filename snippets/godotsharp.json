@@ -1,0 +1,72 @@
+{
+  "Godot node class": {
+    "prefix": "gdclass",
+    "body": [
+      "using Godot;",
+      "",
+      "public partial class ${TM_FILENAME_BASE} : ${1:Node2D}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Godot C# node script"
+  },
+  "_EnterTree": {
+    "prefix": "_entertree",
+    "body": [
+      "public override void _EnterTree()",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "_Ready": {
+    "prefix": "_ready",
+    "body": [
+      "public override void _Ready()",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "_Process": {
+    "prefix": "_process",
+    "body": [
+      "public override void _Process(double delta)",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "_PhysicsProcess": {
+    "prefix": "_physicsprocess",
+    "body": [
+      "public override void _PhysicsProcess(double delta)",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "_UnhandledInput": {
+    "prefix": "_unhandledinput",
+    "body": [
+      "public override void _UnhandledInput(InputEvent @event)",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "_ExitTree": {
+    "prefix": "_exittree",
+    "body": [
+      "public override void _ExitTree()",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Export property": {
+    "prefix": "export",
+    "body": "[Export] public ${1:float} ${2:Name} { get; set; }$0"
+  }
+}
