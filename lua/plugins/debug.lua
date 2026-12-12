@@ -23,6 +23,27 @@ return {
     opts = function()
       local dap = require("dap")
 
+      -- Normalize source paths sent to the debugger. On Windows, buffers can end up
+      -- with mixed or forward-slash names (e.g. C:\Users\me/Desktop/...), which
+      -- netcoredbg won't match against the PDB, leaving breakpoints unverified.
+      local Session = require("dap.session")
+      if not Session._path_fix_applied then
+        local orig_request = Session.request
+        Session.request = function(self, command, arguments, on_result)
+          if
+            vim.fn.has("win32") == 1
+            and command == "setBreakpoints"
+            and type(arguments) == "table"
+            and type(arguments.source) == "table"
+            and type(arguments.source.path) == "string"
+          then
+            arguments.source.path = arguments.source.path:gsub("/", "\\")
+          end
+          return orig_request(self, command, arguments, on_result)
+        end
+        Session._path_fix_applied = true
+      end
+
       -- GDScript: Godot's built-in DAP server (the editor must be running)
       dap.adapters.godot = { type = "server", host = "127.0.0.1", port = 6006 }
       dap.configurations.gdscript = {
@@ -36,7 +57,15 @@ return {
 
       -- C#: netcoredbg
       local function netcoredbg_path()
-        local exe = vim.fn.has("win32") == 1 and "netcoredbg.cmd" or "netcoredbg"
+        local is_win = vim.fn.has("win32") == 1
+        local exe = is_win and "netcoredbg.cmd" or "netcoredbg"
+        local data = vim.fn.stdpath("data")
+
+        -- 0. Mason package binary directly (skips the .cmd shim)
+        local pkg = data .. "/mason/packages/netcoredbg/netcoredbg/" .. (is_win and "netcoredbg.exe" or "netcoredbg")
+        if vim.uv.fs_stat(pkg) then
+          return pkg
+        end
 
         -- 1. Mason's bin dir, without depending on PATH
         local mason = vim.fn.stdpath("data") .. "/mason/bin/" .. exe
@@ -59,8 +88,9 @@ return {
         return nil
       end
 
-      dap.adapters.coreclr = function(callback)
+      dap.adapters["netcoredbg-godot"] = function(callback)
         local cmd = netcoredbg_path()
+        vim.notify("netcoredbg: " .. tostring(cmd))
         if not cmd then
           vim.notify("netcoredbg not found. Run :MasonInstall netcoredbg", vim.log.levels.ERROR)
           return
@@ -74,7 +104,7 @@ return {
 
       dap.configurations.cs = {
         {
-          type = "coreclr",
+          type = "netcoredbg-godot",
           name = "Godot C#: launch game",
           request = "launch",
           program = function()
@@ -85,7 +115,7 @@ return {
           stopAtEntry = false,
         },
         {
-          type = "coreclr",
+          type = "netcoredbg-godot",
           name = "Godot C#: attach to running Godot",
           request = "attach",
           processId = function()

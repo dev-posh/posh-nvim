@@ -7,7 +7,7 @@ return {
   -- have Mason download the tools automatically
   {
     "mason-org/mason.nvim",
-    opts = { ensure_installed = { "roslyn-language-server", "csharpier" } },
+    opts = { ensure_installed = { "roslyn-language-server", "csharpier", "netcoredbg" } },
   },
   -- format C# files with csharpier
   {
