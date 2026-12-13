@@ -1,5 +1,70 @@
 return {
   {
+    "rcarriga/nvim-dap-ui",
+    keys = {
+      {
+        "<leader>dv",
+        function()
+          require("dapui").toggle(1)
+        end,
+        desc = "Toggle Locals",
+      },
+      {
+        "<leader>dL",
+        function()
+          require("config.godot-log").toggle()
+        end,
+        desc = "Toggle Godot Log",
+      },
+    },
+    opts = {
+      expand_lines = true,
+      controls = { enabled = true }, -- May change this later if it looks weird
+      floating = { border = "rounded" },
+      render = { max_type_length = 60, max_value_lines = 200 },
+      layouts = {
+        {
+          elements = { { id = "scopes", size = 1.0 } },
+          size = 15,
+          position = "bottom",
+        },
+      },
+    },
+    config = function(_, opts)
+      local dap = require("dap")
+      local dapui = require("dapui")
+      dapui.setup(opts)
+
+      -- open the Godot log on the right when a session starts
+      dap.listeners.after.event_initialized["dapui_config"] = function()
+        dapui.open()
+      end
+      dap.listeners.after.event_initialized["config.godot-log"] = function()
+        vim.schedule(function()
+          require("config.godot-log").open()
+        end)
+      end
+
+      -- close debug ui when session is over
+      dap.listeners.before.event_terminated["dapui_config"] = function()
+        dapui.close()
+      end
+      dap.listeners.before.event_exited["dapui_config"] = function()
+        dapui.close()
+      end
+      dap.listeners.before.event_terminated["config.godot-log"] = function()
+        vim.schedule(function()
+          require("config.godot-log").close()
+        end)
+      end
+      dap.listeners.before.event_exited["config.godot-log"] = function()
+        vim.schedule(function()
+          require("config.godot-log").close()
+        end)
+      end
+    end,
+  },
+  {
     "mfussenegger/nvim-dap",
     init = function()
       -- Float DAP Console
@@ -101,28 +166,6 @@ return {
           args = { "--interpreter=vscode" },
         })
       end
-
-      dap.configurations.cs = {
-        {
-          type = "netcoredbg-godot",
-          name = "Godot C#: launch game",
-          request = "launch",
-          program = function()
-            return vim.env.GODOT_BIN or vim.fn.input("Godot .NET executable: ", "", "file")
-          end,
-          args = { "--path", "${workspaceFolder}" },
-          cwd = "${workspaceFolder}",
-          stopAtEntry = false,
-        },
-        {
-          type = "netcoredbg-godot",
-          name = "Godot C#: attach to running Godot",
-          request = "attach",
-          processId = function()
-            return require("dap.utils").pick_process({ filter = "Godot" })
-          end,
-        },
-      }
     end,
   },
 }
