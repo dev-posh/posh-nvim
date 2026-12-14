@@ -1,2 +1,8 @@
 -- bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
+
+-- make for C# projects
+vim.opt.makeprg = "dotnet build --nologo --verbosity:minimal -property:GenerateFullPaths=true"
+vim.opt.errorformat = "%f(%l\\,%c): %t%*[^ ] %m"
+
+vim.keymap.set("n", "<leader>rb", "<cmd>wa<bar>silent make<bar>cwindow<cr>", { desc = "Save all & build" })
