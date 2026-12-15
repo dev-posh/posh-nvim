@@ -2,9 +2,9 @@ return {
   "stevearc/overseer.nvim",
   keys = {
     {
-      "<leader>rd", -- pick any free key, see below
+      "<leader>rd",
       function()
-        vim.cmd("wa")
+        vim.cmd(":noautocmd wa")
         require("overseer")
           .new_task({
             name = "dotnet build",

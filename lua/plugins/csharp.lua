@@ -28,7 +28,13 @@ return {
   -- format C# files with csharpier
   {
     "stevearc/conform.nvim",
-    opts = { formatters_by_ft = { cs = { "csharpier" } } },
+    opts = {
+      formatters_by_ft = { cs = { "csharpier" } },
+      defaut_format_opts = {
+        timeout_ms = 5000,
+        lsp_format = "fallback",
+      },
+    },
   },
   -- have nvim-treesitter download its config automatically
   {
