@@ -84,6 +84,13 @@ return {
           enter = true,
         })
       end, { desc = "Float DAP REPL" })
+
+      -- debugging movements
+      vim.keymap.set("n", "<F5>", require("dap").continue, { desc = "DAP continue" })
+      vim.keymap.set("n", "<F10>", require("dap").step_over, { desc = "DAP step over" })
+      vim.keymap.set("n", "<F11>", require("dap").step_into, { desc = "DAP step into" })
+      vim.keymap.set("n", "<S-F11>", require("dap").step_out, { desc = "DAP step out" })
+      vim.keymap.set("n", "<F9>", require("dap").toggle_breakpoint, { desc = "DAP toggle breakpoint" })
     end,
     opts = function()
       local dap = require("dap")
