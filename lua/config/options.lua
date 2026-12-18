@@ -2,6 +2,9 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
+-- Save Neovim's built-in <C-l> (clear cursors/hl/redraw) before LazyVim overrides it
+_G.default_ctrl_l = vim.fn.maparg("<C-L>", "n", false, true)
+
 -- Swap file buffer options
 vim.api.nvim_create_autocmd({ "BufNew", "BufAdd" }, {
   pattern = "roslyn-source-generated://*",
