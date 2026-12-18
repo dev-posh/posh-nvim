@@ -16,3 +16,6 @@ end
 
 -- Keybind for Neovim 0.13's 'restart' command
 vim.keymap.set("n", "<leader>qr", "<Cmd>restart<CR>", { desc = "Restart Neovim" })
+
+-- Load CmdAtom functionality from Neovim 0.13
+require("config.cmdatom-repeat")
