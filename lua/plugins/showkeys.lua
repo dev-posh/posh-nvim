@@ -5,6 +5,7 @@ return {
   opts = {
     maxkeys = 7,
     position = "bottom-right",
+    excluded_modes = { "r" },
   },
   keys = {
     {

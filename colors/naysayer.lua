@@ -28,7 +28,9 @@ local c = {
   string = "#2ec09c",
   func = "#ffffff",
   attr = "#c1d1e3",
-  blue = "#0000ff", -- selection
+  blue = "#0000ff",
+  sel_blue = "#3b82c4", -- selection (used by tiny-glimmer)
+  sel_blue_dim = "#215377", -- visual mode
   red = "#ff0000",
   orange = "#ffaa00",
   yellow = "#e6db74",
@@ -95,8 +97,8 @@ local groups = {
   SignColumn = { fg = c.teal, bg = c.bg },
   FoldColumn = { fg = c.teal, bg = c.bg },
   Folded = { fg = c.fg_dim, bg = c.bg_alt },
-  Visual = { bg = c.blue },
-  VisualNOS = { bg = c.blue },
+  Visual = { bg = c.sel_blue_dim },
+  VisualNOS = { bg = c.sel_blue_dim },
   Search = { bg = c.find_dim },
   CurSearch = { fg = c.white, bg = c.find },
   IncSearch = { fg = c.white, bg = c.find },
@@ -119,6 +121,9 @@ local groups = {
   WildMenu = { fg = c.white, bg = c.blue },
   Underlined = { fg = c.cyan, underline = true },
 
+  -- tiny-glimmer highlight -------------------------------------------------
+  GlimmerHighlight = { bg = c.sel_blue },
+
   -- Statusline / tabline / winbar ------------------------------------------
   StatusLine = { fg = c.bg, bg = c.fg },
   StatusLineNC = { fg = c.bg, bg = c.fg_dim },
@@ -130,7 +135,7 @@ local groups = {
 
   -- Popup menu / completion -------------------------------------------------
   Pmenu = { fg = c.fg, bg = c.bg_alt },
-  PmenuSel = { fg = c.white, bg = c.blue },
+  PmenuSel = { fg = c.white, bg = c.sel_blue_dim },
   PmenuSbar = { bg = c.bg_alt },
   PmenuThumb = { bg = c.teal },
   PmenuMatch = { fg = c.white, bold = true },

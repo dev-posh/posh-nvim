@@ -5,6 +5,12 @@
 -- Save Neovim's built-in <C-l> (clear cursors/hl/redraw) before LazyVim overrides it
 _G.default_ctrl_l = vim.fn.maparg("<C-L>", "n", false, true)
 
+-- Enable type-flash.lua and pick flash color
+require("config.type-flash").setup({
+  color = "GlimmerHighlight",
+  duration = 300,
+})
+
 -- Swap file buffer options
 vim.api.nvim_create_autocmd({ "BufNew", "BufAdd" }, {
   pattern = "roslyn-source-generated://*",
