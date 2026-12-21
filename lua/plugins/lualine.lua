@@ -1,7 +1,8 @@
 return {
   "nvim-lualine/lualine.nvim",
   opts = function(_, opts)
-    local bg, tan, dim = "#062329", "#d1b897", "#8f7d66"
+    local c = require("config.palette")
+    local bg, tan, dim = c.bg, c.fg, c.fg_dim
 
     local bar = { fg = bg, bg = tan }
     local function mode(badge_bg, badge_fg)
@@ -16,12 +17,12 @@ return {
     end
 
     local theme = {
-      normal = mode("#7ad0c6"),
-      insert = mode("#8cde94"),
-      visual = mode("#ae81ff"),
-      replace = mode("#f92672", "#ffffff"),
-      command = mode("#ffaa00"),
-      terminal = mode("#ffffff"),
+      normal = mode(c.cyan),
+      insert = mode(c.mint),
+      visual = mode(c.purple),
+      replace = mode(c.pink, c.white),
+      command = mode(c.orange),
+      terminal = mode(c.white),
       inactive = {
         a = { fg = bg, bg = dim },
         b = { fg = bg, bg = dim },
@@ -117,7 +118,7 @@ return {
     end
 
     -- Darkened semantic colors that stay readable on the tan bar
-    local red, orange, teal, green = "#8f0000", "#6e3600", "#0a4f54", "#14561f"
+    local red, orange, teal, green = c.d_red, c.d_orange, c.d_teal, c.d_green
 
     for _, section in pairs(opts.sections or {}) do
       for _, comp in ipairs(section) do
