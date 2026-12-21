@@ -1,5 +1,5 @@
 -- Change this name to swap headers (file in <config>/headers/, without .txt)
-local header_name = "posh-nvim_loginjp"
+local header_name = "posh-nvim_loginjp2"
 
 local function load_header(name)
   local path = vim.fn.stdpath("config") .. "/headers/" .. name .. ".txt"
