@@ -1,6 +1,20 @@
 return {
   "stevearc/oil.nvim",
-  opts = {},
+  opts = {
+    default_file_explorer = true,
+    -- Remapped <C-s> to be my classic save instead of opening file
+    -- in vertical split
+    keymaps = {
+      ["<C-s>"] = {
+        callback = function()
+          vim.cmd.stopinsert()
+          require("oil").save()
+        end,
+        mode = { "n", "i", "x" },
+        desc = "Save oil changes",
+      },
+    },
+  },
   dependencies = { "nvim-tree/nvim-web-devicons" },
   keys = {
     {
@@ -10,9 +24,4 @@ return {
       desc = "Open parent directory",
     },
   },
-  config = function()
-    require("oil").setup({
-      default_file_explorer = true,
-    })
-  end,
 }
