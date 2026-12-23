@@ -11,6 +11,9 @@ require("config.type-flash").setup({
   duration = 300,
 })
 
+-- Enable bufferline to be toggled
+vim.opt.showtabline = 2
+
 -- Swap file buffer options
 vim.api.nvim_create_autocmd({ "BufNew", "BufAdd" }, {
   pattern = "roslyn-source-generated://*",
