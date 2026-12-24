@@ -12,7 +12,7 @@ require("config.type-flash").setup({
 })
 
 -- Enable bufferline to be toggled
-vim.opt.showtabline = 2
+vim.opt.showtabline = 0
 
 -- Swap file buffer options
 vim.api.nvim_create_autocmd({ "BufNew", "BufAdd" }, {
