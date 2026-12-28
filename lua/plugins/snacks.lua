@@ -4,6 +4,9 @@ return {
   --@type snacks.Config
   opts = {
     picker = {
+      formatters = {
+        file = { filename_first = true },
+      },
       on_show = function(picker)
         local start_in_insert = {
           files = true,
@@ -22,9 +25,10 @@ return {
       matcher = {
         frecency = true,
       },
-      layout = { preset = "sidebar" },
+      layout = { preset = "default" },
       sources = {
         buffers = {
+          layout = { preset = "ivy_split" },
           win = {
             input = {
               keys = {
