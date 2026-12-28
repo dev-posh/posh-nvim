@@ -2,9 +2,17 @@ return {
   "stevearc/oil.nvim",
   opts = {
     default_file_explorer = true,
-    -- Remapped <C-s> to be my classic save instead of opening file
-    -- in vertical split
+    skip_confirm_for_simple_edits = true,
+    delete_to_trash = true,
+    float = {
+      max_width = 0.6,
+      max_height = 0.7,
+      border = "rounded",
+    },
     keymaps = {
+      ["q"] = "actions.close",
+      -- Remapped <C-s> to be my classic save instead of opening file
+      -- in vertical split
       ["<C-s>"] = {
         callback = function()
           vim.cmd.stopinsert()
@@ -19,9 +27,11 @@ return {
   keys = {
     {
       "-",
-      "<CMD>Oil<CR>",
+      function()
+        require("oil").toggle_float()
+      end,
       mode = { "n", "x" },
-      desc = "Open parent directory",
+      desc = "Oil (float)",
     },
   },
 }
