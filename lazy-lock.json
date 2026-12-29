@@ -43,6 +43,7 @@
   "tabout.nvim": { "branch": "master", "commit": "9a3499480a8e53dcaa665e2836f287e3b7764009" },
   "tiny-cmdline.nvim": { "branch": "main", "commit": "b6bb66ee46421b7965cbc961c9fae89310a87bd1" },
   "tiny-glimmer.nvim": { "branch": "main", "commit": "b35d4f7b0eaedb75ff99fa694f4d1ea2ce8ce6c8" },
+  "tiny-inline-diagnostic.nvim": { "branch": "main", "commit": "02804864ff560cf99be11ba4e5a0a7ef62f8593b" },
   "todo-comments.nvim": { "branch": "main", "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668" },
   "tokyonight.nvim": { "branch": "main", "commit": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89" },
   "treesj": { "branch": "main", "commit": "9f349ba62c524f065d6f43254d731ddf8319b9bf" },
